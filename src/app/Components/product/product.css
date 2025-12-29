@@ -1,0 +1,79 @@
+.card-img-top {
+  width: 100%; /* عرض الكارد */
+  height: 240px; /* ارتفاع ثابت لكل الصور */
+  object-fit: cover; /* يملأ مساحة الصورة بدون تشويه */
+  border-radius: 8px; /* زوايا مدورة للصورة */
+  transition: transform 0.3s ease; /* تأثير التحول عند التمرير */
+}
+.card-img-top:hover {
+  transform: scale(1.05); /* تكبير الصورة قليلاً عند التمرير */
+}
+.btn-primary {
+  background-color: #007bff; /* لون خلفية الزر */
+  border: none; /* إزالة الحدود الافتراضية للزر */
+  padding: 10px 20px; /* حشوة داخلية للزر */
+  border-radius: 5px; /* زوايا مدورة للزر */
+  transition: background-color 0.3s ease; /* تأثير التحول عند التمرير */
+}
+.btn-primary:hover {
+  background-color: #0056b3; /* تغيير لون الخلفية عند التمرير */
+}
+.btn-primary:focus {
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.5); /* تأثير التركيز على الزر */
+}
+.btn-primary:active {
+  background-color: #004085; /* تغيير لون الخلفية عند الضغط */
+}
+.btn-primary:disabled {
+  background-color: #6c757d; /* لون الخلفية عند التعطيل */
+  cursor: not-allowed; /* تغيير شكل المؤشر عند التعطيل */
+}
+.btn-primary:disabled:hover {
+  background-color: #6c757d; /* عدم تغيير اللون عند التمرير إذا كان الزر معطلاً */
+}
+
+.product-container {
+  display: flex; /* استخدام فليكس لعرض المنتجات */
+  flex-wrap: wrap; /* السماح بلف العناصر عند الحاجة */
+  gap: 20px; /* مسافة بين الكروت */
+  justify-content: center; /* توسيط الكروت داخل الحاوية */
+}
+.product-card {
+  width: 300px; /* عرض ثابت لكل كارد منتج */
+}
+.product-price {
+  font-size: 1.2rem; /* حجم الخط لسعر المنتج */
+  color: #28a745; /* لون نص السعر */
+  font-weight: bold; /* جعل السعر عريض */
+  margin-bottom: 10px; /* مسافة أسفل السعر */
+}
+.product-description {
+  height: 60px; /* ارتفاع ثابت لوصف المنتج */
+  overflow: hidden; /* إخفاء النص الزائد */
+  text-overflow: ellipsis; /* إضافة نقاط عند النص الزائد */
+}
+
+.product-badge {
+  position: absolute; /* وضع الشارة بشكل مطلق */
+  top: 10px; /* مسافة من الأعلى */
+  right: 10px; /* مسافة من اليمين */
+  background-color: #dc3545; /* لون خلفية الشارة */
+  color: #fff; /* لون نص الشارة */
+  padding: 5px 10px; /* حشوة داخلية للشارة */
+  border-radius: 5px; /* زوايا مدورة للشارة */
+  font-size: 0.9rem; /* حجم خط الشارة */
+}
+.product-badge.new {
+  background-color: #28a745; /* لون خلفية الشارة للمنتجات الجديدة */
+}
+.product-badge.sale {
+  background-color: #ffc107; /* لون خلفية الشارة للمنتجات المخفضة */
+}
+@media (max-width: 768px) {
+  .product-card {
+    width: 100%;
+  }
+  .card-img-top {
+    height: 200px; /* تقليل ارتفاع الصورة على الشاشات الصغيرة */
+  }
+}

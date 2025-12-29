@@ -1,0 +1,55 @@
+<div class="container py-4">
+
+    <h4 class="mb-4 fw-bold">Shopping Cart</h4>
+
+    <!-- Cart Items -->
+    <div *ngFor="let item of cartItems"
+        class="card mb-3 shadow-sm p-2 d-flex flex-column flex-md-row align-items-start align-md-center gap-3">
+        <img [src]="item.product.images?.[0] || item.product.imgUrl" class="product-img" />
+
+        <div class="flex-grow-1">
+            <h6>{{ item.product.name }}</h6>
+            <small *ngIf="item.product.quantity > 0" class="text-success">In Stock</small>
+            <small *ngIf="item.product.quantity === 0" class="text-danger">Out of Stock</small>
+
+            <div class="d-flex align-items-center gap-2 mt-2">
+                <button class="btn btn-outline-secondary btn-sm px-2" (click)="updateQuantity(item, -1)"
+                    [disabled]="item.quantity <= 1">−</button>
+                <input type="text" [value]="item.quantity" readonly class="form-control form-control-sm text-center"
+                    style="width:50px;" />
+                <button class="btn btn-outline-secondary btn-sm px-2" (click)="updateQuantity(item, 1)"
+                    [disabled]="item.quantity >= item.product.quantity">+</button>
+            </div>
+        </div>
+
+        <div class="fw-bold text-end" style="min-width:90px;">EGP {{ (item.product.price * item.quantity) |
+            number:'1.2-2' }}</div>
+
+        <button class="btn btn-danger btn-sm" (click)="removeItem(item)">
+            <i class="bi bi-trash-fill"></i> Delete
+        </button>
+    </div>
+
+    <!-- Subtotal -->
+    <div class="d-flex justify-content-between align-items-center border-top pt-3 mb-4 flex-column flex-md-row">
+        <h5>Subtotal ({{ cartItems.length }} item{{ cartItems.length > 1 ? 's' : '' }}):</h5>
+        <h5 class="text-danger fw-bold">EGP {{ getSubtotal() | number:'1.2-2' }}</h5>
+    </div>
+
+    <button class="btn btn-warning btn-lg w-100 mb-5" [disabled]="cartItems.length === 0">Proceed to Buy</button>
+
+    <hr />
+
+    <div class="related-products-wrapper">
+        <div class="related-products-scroll">
+            <div class="related-card" *ngFor="let prod of relatedProducts">
+                <img [src]="prod.images?.[0] || prod.imgUrl" alt="related product">
+                <div class="related-name">{{ prod.name }}</div>
+                <div class="text-danger fw-bold">EGP {{ prod.price | number:'1.0-0' }}</div>
+                <button class="btn btn-primary btn-sm" (click)="addToCart(prod, 1)">Add to cart</button>
+            </div>
+        </div>
+    </div>
+
+
+</div>

@@ -1,0 +1,17 @@
+<!-- Product Category Selection -->
+<div class="mb-3">
+  <!-- Category Selection Label and Dropdown -->
+  <label for="categorySelect" class="form-label">Select Category:</label>
+  <!-- Dropdown to select product category -->
+  <!--  [(ngModel)] : Angular binding for selected category -->
+  <select id="categorySelect" class="form-select" [(ngModel)]="selectedCategoryId">
+    <option [ngValue]="0">All</option>
+    <!-- Loop through categories to create options -->
+    <option *ngFor="let category of categories" [ngValue]="category.id">
+      {{ category.name }}
+    </option>
+  </select>
+</div>
+
+<app-product [recievedCatID]="selectedCategoryId" (onTotalPriceChanced)="calcTotalPrice($event)"></app-product>
+<h1>{{recivedTotalPrice}}</h1>
